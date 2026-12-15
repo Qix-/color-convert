@@ -238,7 +238,12 @@ assert.deepStrictEqual(convert.gray.hsl([50]), [0, 0, 50]);
 assert.deepStrictEqual(convert.gray.hsv([50]), [0, 0, 50]);
 assert.deepStrictEqual(convert.gray.hwb([50]), [0, 100, 50]);
 assert.deepStrictEqual(convert.gray.cmyk([50]), [0, 0, 0, 50]);
-assert.deepStrictEqual(convert.gray.lab([50]), [50, 0, 0]);
+assert.deepStrictEqual(convert.gray.lab([50]), [53, 0, 0]);
+for (const gray of [0, 1, 25, 50, 75, 100]) {
+	const [lightness] = convert.rgb.lab.raw(convert.gray.rgb.raw(gray));
+	assert.deepStrictEqual(convert.gray.lab.raw(gray), [lightness, 0, 0]);
+}
+
 assert.deepStrictEqual(convert.gray.hex([50]), '808080');
 assert.deepStrictEqual(convert.gray.hex([100]), 'FFFFFF');
 assert.deepStrictEqual(convert.gray.hex([0]), '000000');

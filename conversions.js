@@ -961,7 +961,8 @@ convert.gray.cmyk = function (gray) {
 };
 
 convert.gray.lab = function (gray) {
-	return [gray[0], 0, 0];
+	const [lightness] = convert.rgb.lab(convert.gray.rgb(gray));
+	return [lightness, 0, 0];
 };
 
 convert.gray.hex = function (gray) {
