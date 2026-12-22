@@ -921,6 +921,12 @@ convert.hcg.hwb = function (hcg) {
 };
 
 convert.hwb.hcg = function (hwb) {
+	// Compare percentages before scaling so 0.01 + 99.99 stays on the gray boundary.
+	const total = Number(hwb[1]) + Number(hwb[2]);
+	if (total >= 100) {
+		return [hwb[0], 0, (hwb[1] / total) * 100];
+	}
+
 	const w = hwb[1] / 100;
 	const b = hwb[2] / 100;
 	const v = 1 - b;
