@@ -157,6 +157,19 @@ assert.deepStrictEqual(round(convert.rgb.hsl.raw([140, 200, 100])), [96, 47.6, 5
 assert.deepStrictEqual(round(convert.hsv.rgb.raw([96, 50, 78])), [139.2, 198.9, 99.5]);
 assert.deepStrictEqual(round(convert.rgb.hsv.raw([140, 200, 100])), [96, 50, 78.4]);
 
+// At and above 100% combined whiteness and blackness, HWB describes a gray.
+for (const hwb of [[0, 100, 100], [120, 90, 60], [240, 32.5, 67.5], [30, 75.5, 25.5], [0, 0.01, 99.99]]) {
+	const hcg = convert.hwb.hcg.raw(hwb);
+	assert.strictEqual(hcg[0], hwb[0]);
+	assert.strictEqual(hcg[1], 0);
+	const rgb = convert.hcg.rgb.raw(hcg);
+	const direct = convert.hwb.rgb.raw(hwb);
+	assert.ok(rgb.every((value, i) => Math.abs(value - direct[i]) < 1e-10));
+}
+
+assert.deepStrictEqual(convert.hwb.hcg([120, 0, 0]), [120, 100, 0]);
+assert.deepStrictEqual(round(convert.hwb.hcg.raw([120, 20, 79])), [120, 1, 20.2]);
+
 assert.deepStrictEqual(round(convert.hwb.rgb.raw([96, 39, 22])), [139.2, 198.9, 99.5]);
 assert.deepStrictEqual(round(convert.rgb.hwb.raw([140, 200, 100])), [96, 39.2, 21.6]);
 
