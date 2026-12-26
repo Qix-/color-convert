@@ -687,7 +687,7 @@ convert.rgb.ansi256 = function (args) {
 			return 231;
 		}
 
-		return Math.round(((r - 8) / 247) * 24) + 232;
+		return Math.min(255, 232 + Math.round((r - 8) / 10));
 	}
 
 	const ansi = 16

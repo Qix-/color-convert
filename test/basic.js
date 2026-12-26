@@ -128,6 +128,14 @@ assert.deepStrictEqual(convert.oklch.rgb([64, 22, 295]), [154, 101, 255]);
 assert.deepStrictEqual(convert.ansi16.rgb(103), [255, 255, 0]);
 assert.deepStrictEqual(convert.ansi256.rgb(175), [204, 102, 153]);
 
+// Each ANSI256 greyscale entry should round-trip through RGB.
+for (let code = 232; code <= 255; code++) {
+	assert.strictEqual(convert.rgb.ansi256(convert.ansi256.rgb(code)), code);
+}
+
+assert.strictEqual(convert.rgb.ansi256(248, 248, 248), 255);
+assert.strictEqual(convert.rgb.ansi256(249, 249, 249), 231);
+
 assert.deepStrictEqual(convert.hex.rgb('ABCDEF'), [171, 205, 239]);
 assert.deepStrictEqual(convert.hex.rgb('AABBCC'), [170, 187, 204]);
 assert.deepStrictEqual(convert.hex.rgb('ABC'), [170, 187, 204]);
