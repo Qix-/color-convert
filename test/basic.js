@@ -234,6 +234,8 @@ for (const k of keywordKeys) {
 assert.deepStrictEqual(convert.gray.rgb([0]), [0, 0, 0]);
 assert.deepStrictEqual(convert.gray.rgb([50]), [128, 128, 128]);
 assert.deepStrictEqual(convert.gray.rgb([100]), [255, 255, 255]);
+assert.deepStrictEqual(convert.gray.hsl.raw([25.5]), [0, 0, 25.5]);
+assert.deepStrictEqual(convert.gray.hsv.raw([25.5]), convert.gray.hsv.raw(25.5));
 assert.deepStrictEqual(convert.gray.hsl([50]), [0, 0, 50]);
 assert.deepStrictEqual(convert.gray.hsv([50]), [0, 0, 50]);
 assert.deepStrictEqual(convert.gray.hwb([50]), [0, 100, 50]);
