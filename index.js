@@ -12,7 +12,7 @@ function wrapRaw(fn) {
 			return arg0;
 		}
 
-		if (arg0.length > 1) {
+		if (arg0.length > 0) {
 			args = arg0;
 		}
 
@@ -35,7 +35,7 @@ function wrapRounded(fn) {
 			return arg0;
 		}
 
-		if (arg0.length > 1) {
+		if (arg0.length > 0) {
 			args = arg0;
 		}
 
