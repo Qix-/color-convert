@@ -184,6 +184,12 @@ assert.deepStrictEqual(round(convert.rgb.xyz.raw([92, 191, 84])), [24.6, 40.2, 1
 
 assert.deepStrictEqual(round(convert.rgb.lab.raw([92, 191, 84])), [69.6, -50.1, 44.6]);
 
+// Below L* = 8, L* is exactly (24389 / 27) times the relative luminance.
+const lowLightness = (24_389 / 27) * 0.005;
+assert.ok(Math.abs(convert.xyz.lab.raw([0.475_235, 0.5, 0.544_415])[0] - lowLightness) < 1e-10);
+assert.ok(Math.abs(convert.lab.xyz.raw([lowLightness, 0, 0])[1] - 0.5) < 1e-10);
+assert.strictEqual(convert.xyz.lab([0.47, 0.498_177, 0.54])[0], 5);
+
 // Hwb
 // http://dev.w3.org/csswg/css-color/#hwb-examples
 

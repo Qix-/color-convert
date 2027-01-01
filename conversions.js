@@ -33,8 +33,10 @@ const convert = {
 
 export default convert;
 
-// LAB f(t) constant
-const LAB_FT = (6 / 29) ** 3;
+// CIELAB f(t) and its inverse share the same linear segment.
+const LAB_DELTA = 6 / 29;
+const LAB_FT = LAB_DELTA ** 3;
+const LAB_SLOPE = 1 / (3 * LAB_DELTA ** 2);
 
 // SRGB non-linear transform functions
 function srgbNonlinearTransform(c) {
@@ -281,24 +283,7 @@ convert.rgb.xyz = function (rgb) {
 };
 
 convert.rgb.lab = function (rgb) {
-	const xyz = convert.rgb.xyz(rgb);
-	let x = xyz[0];
-	let y = xyz[1];
-	let z = xyz[2];
-
-	x /= 95.047;
-	y /= 100;
-	z /= 108.883;
-
-	x = x > LAB_FT ? (x ** (1 / 3)) : (7.787 * x) + (16 / 116);
-	y = y > LAB_FT ? (y ** (1 / 3)) : (7.787 * y) + (16 / 116);
-	z = z > LAB_FT ? (z ** (1 / 3)) : (7.787 * z) + (16 / 116);
-
-	const l = (116 * y) - 16;
-	const a = 500 * (x - y);
-	const b = 200 * (y - z);
-
-	return [l, a, b];
+	return convert.xyz.lab(convert.rgb.xyz(rgb));
 };
 
 convert.hsl.rgb = function (hsl) {
@@ -514,9 +499,9 @@ convert.xyz.lab = function (xyz) {
 	y /= 100;
 	z /= 108.883;
 
-	x = x > LAB_FT ? (x ** (1 / 3)) : (7.787 * x) + (16 / 116);
-	y = y > LAB_FT ? (y ** (1 / 3)) : (7.787 * y) + (16 / 116);
-	z = z > LAB_FT ? (z ** (1 / 3)) : (7.787 * z) + (16 / 116);
+	x = x > LAB_FT ? (x ** (1 / 3)) : (LAB_SLOPE * x) + (16 / 116);
+	y = y > LAB_FT ? (y ** (1 / 3)) : (LAB_SLOPE * y) + (16 / 116);
+	z = z > LAB_FT ? (z ** (1 / 3)) : (LAB_SLOPE * z) + (16 / 116);
 
 	const l = (116 * y) - 16;
 	const a = 500 * (x - y);
@@ -597,9 +582,9 @@ convert.lab.xyz = function (lab) {
 	const y2 = y ** 3;
 	const x2 = x ** 3;
 	const z2 = z ** 3;
-	y = y2 > LAB_FT ? y2 : (y - 16 / 116) / 7.787;
-	x = x2 > LAB_FT ? x2 : (x - 16 / 116) / 7.787;
-	z = z2 > LAB_FT ? z2 : (z - 16 / 116) / 7.787;
+	y = y2 > LAB_FT ? y2 : (y - 16 / 116) / LAB_SLOPE;
+	x = x2 > LAB_FT ? x2 : (x - 16 / 116) / LAB_SLOPE;
+	z = z2 > LAB_FT ? z2 : (z - 16 / 116) / LAB_SLOPE;
 
 	// Illuminant D65 XYZ Tristrimulus Values
 	// https://en.wikipedia.org/wiki/CIE_1931_color_space
